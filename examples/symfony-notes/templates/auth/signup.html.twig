@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sign up{% endblock %}
+
+{% block body %}
+    <h1>Create an account</h1>
+
+    <form method="post" action="{{ path('app_signup') }}" class="card">
+        <input type="hidden" name="_token" value="{{ csrf_token('signup') }}">
+        <label>Name
+            <input type="text" name="name" value="{{ name }}" autocomplete="name">
+        </label>
+        <label>Email
+            <input type="email" name="email" value="{{ email }}" required autocomplete="email">
+        </label>
+        <label>Password (at least 8 characters)
+            <input type="password" name="password" required minlength="8" autocomplete="new-password">
+        </label>
+        <label>Confirm password
+            <input type="password" name="passwordConfirm" required minlength="8" autocomplete="new-password">
+        </label>
+        <button type="submit">Sign up</button>
+    </form>
+
+    <p>Already have an account? <a href="{{ path('app_signin') }}">Sign in</a></p>
+{% endblock %}

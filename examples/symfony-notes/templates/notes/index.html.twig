@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My notes{% endblock %}
+
+{% block header_actions %}
+    <form method="post" action="{{ path('app_signout') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('signout') }}">
+        <button type="submit" class="secondary">Sign out</button>
+    </form>
+{% endblock %}
+
+{% block body %}
+    <div class="userbar">
+        <h1>My notes</h1>
+        <span class="muted">Signed in as {{ userLabel }}{% if isGuest %} (anonymous){% endif %}</span>
+    </div>
+
+    <form method="post" action="{{ path('app_notes_create') }}" enctype="multipart/form-data" class="card">
+        <input type="hidden" name="_token" value="{{ csrf_token('note_create') }}">
+        <label>Title
+            <input type="text" name="title" required maxlength="200">
+        </label>
+        <label>Body
+            <textarea name="body" rows="4"></textarea>
+        </label>
+        <label>Image (optional, png/jpg)
+            <input type="file" name="image" accept="image/*">
+        </label>
+        <button type="submit">Add note</button>
+    </form>
+
+    {% for note in notes %}
+        <article class="note">
+            {% if note.thumbUrl %}
+                <a href="{{ note.imageUrl }}" target="_blank" rel="noopener">
+                    <img class="thumb" src="{{ note.thumbUrl }}" alt="Image for {{ note.title }}">
+                </a>
+            {% endif %}
+            <h2>{{ note.title }}</h2>
+            {% if note.body is not empty %}
+                <p>{{ note.body }}</p>
+            {% endif %}
+            <div class="row">
+                <span class="meta">{{ note.created }}</span>
+                <form method="post" action="{{ path('app_notes_delete', {id: note.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('note_delete') }}">
+                    <button type="submit" class="danger">Delete</button>
+                </form>
+            </div>
+        </article>
+    {% else %}
+        <div class="card muted">No notes yet. Create your first note above.</div>
+    {% endfor %}
+{% endblock %}
