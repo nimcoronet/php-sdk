@@ -1,0 +1,7 @@
+.prompts/
+/vendor/
+/site/
+.phpunit.cache/
+.phpunit.result.cache
+/examples/*/data/
+/composer.lock

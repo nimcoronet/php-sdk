@@ -1,0 +1,53 @@
+{
+    "name": "nimcoronet/php-sdk",
+    "description": "PHP client SDK for Coronet and PocketBase (records, auth, anonymous auth, realtime, files, batch, admin APIs)",
+    "type": "library",
+    "keywords": [
+        "coronet",
+        "pocketbase",
+        "sdk",
+        "api-client",
+        "backend",
+        "realtime",
+        "sqlite"
+    ],
+    "homepage": "https://nimcoronet.github.io/php-sdk/",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Coronet contributors",
+            "homepage": "https://github.com/nimcoronet"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/nimcoronet/php-sdk/issues",
+        "source": "https://github.com/nimcoronet/php-sdk",
+        "docs": "https://nimcoronet.github.io/php-sdk/"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Coronet\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Coronet\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
