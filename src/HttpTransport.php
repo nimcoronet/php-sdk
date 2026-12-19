@@ -13,4 +13,16 @@ interface HttpTransport
      * ClientResponseError.
      */
     public function send(HttpRequest $request): HttpResponse;
+
+    /**
+     * Performs a streaming HTTP request, invoking $onChunk for every received
+     * body chunk. Returning false from $onChunk aborts the transfer early and
+     * returns the response received so far.
+     *
+     * For error responses (status >= 400) the raw body is returned in
+     * HttpResponse::$body and $onChunk is not invoked.
+     *
+     * @param callable(string): (bool|void) $onChunk
+     */
+    public function stream(HttpRequest $request, callable $onChunk): HttpResponse;
 }
